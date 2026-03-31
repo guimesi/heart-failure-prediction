@@ -1,0 +1,79 @@
+# ============================================
+# Data Science Project Configuration
+# ============================================
+
+project:
+  name: "Heart Failure Prediction"
+  description: "Predição de insuficiência cardíaca usando técnicas de Machine Learning"
+  version: "1.0.0"
+  author: "Data Science Pipeline"
+
+# Dataset Configuration
+data:
+  source: "huggingface"  # Options: huggingface, kaggle, local
+  huggingface:
+    dataset_name: "mstz/heart_failure"
+    split: "train"
+  paths:
+    raw: "data/raw"
+    processed: "data/processed"
+    external: "data/external"
+
+# Feature Engineering
+features:
+  target_column: "is_dead"
+  numerical_features:
+    - "age"
+    - "creatinine_phosphokinase_concentration_in_blood"
+    - "ejection_fraction"
+    - "platelets_concentration_in_blood"
+    - "serum_creatinine_concentration_in_blood"
+    - "serum_sodium_concentration_in_blood"
+    - "time"
+  categorical_features:
+    - "has_anaemia"
+    - "has_diabetes"
+    - "has_high_blood_pressure"
+    - "is_male"
+    - "is_smoker"
+
+# Model Configuration
+model:
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 5
+  models_to_train:
+    - "logistic_regression"
+    - "random_forest"
+    - "gradient_boosting"
+    - "svm"
+  hyperparameters:
+    logistic_regression:
+      C: [0.01, 0.1, 1, 10]
+      max_iter: 1000
+    random_forest:
+      n_estimators: [100, 200, 300]
+      max_depth: [5, 10, 15, null]
+      min_samples_split: [2, 5, 10]
+    gradient_boosting:
+      n_estimators: [100, 200]
+      learning_rate: [0.01, 0.1, 0.2]
+      max_depth: [3, 5, 7]
+    svm:
+      C: [0.1, 1, 10]
+      kernel: ["rbf", "linear"]
+
+# Visualization
+visualization:
+  style: "seaborn-v0_8-darkgrid"
+  figsize: [12, 8]
+  dpi: 150
+  palette: "viridis"
+  save_format: "png"
+
+# Paths
+paths:
+  models: "models"
+  reports: "reports"
+  figures: "reports/figures"
+  logs: "logs"

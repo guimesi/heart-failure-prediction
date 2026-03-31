@@ -1,0 +1,35 @@
+# .gitignore para projeto de Data Science
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Ambientes virtuais
+venv/
+env/
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Dados (não versionar dados grandes)
+data/raw/*.csv
+data/processed/*.csv
+data/external/
+
+# Modelos treinados (podem ser grandes)
+models/*.joblib
+
+# Logs
+logs/*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
